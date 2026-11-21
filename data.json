@@ -55603,6 +55603,17 @@
   ],
   "asistencia": [
     {
+      "id": "r1795297364361",
+      "fecha": "2026-11-21",
+      "tipo": "Fin de semana",
+      "tema": "Estudio de la Atalaya",
+      "presencial": 139,
+      "zoom": 46,
+      "total": 185,
+      "notas": "",
+      "_ts": 1795297364361
+    },
+    {
       "id": "r1795050727837",
       "fecha": "2026-11-18",
       "tipo": "Entre semana",
@@ -56345,7 +56356,7 @@
       }
     }
   ],
-  "_lastModified": 1795050730099,
+  "_lastModified": 1795297365839,
   "vym": {
     "semanas": {},
     "historial": [
@@ -59891,6 +59902,14 @@
   ],
   "auditoria": [
     {
+      "ts": 1795297331754,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Login",
+      "detalle": "Ingresó al sistema desde móvil",
+      "pubId": null
+    },
+    {
       "ts": 1795050694347,
       "user": "Administrador",
       "rol": "admin",
@@ -61480,14 +61499,6 @@
       "rol": "admin",
       "accion": "Publicador editado",
       "detalle": "Uribe Gamez, Diego · Grupo: ninguno → Grupo 2",
-      "pubId": "p1791828537787"
-    },
-    {
-      "ts": 1792458997002,
-      "user": "Administrador",
-      "rol": "admin",
-      "accion": "Horas editadas",
-      "detalle": "Uribe Gamez, Diego · Sep 2026: cursos=4",
       "pubId": "p1791828537787"
     }
   ],
