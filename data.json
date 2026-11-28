@@ -55710,6 +55710,17 @@
   ],
   "asistencia": [
     {
+      "id": "r1795906130254",
+      "fecha": "2026-11-28",
+      "tipo": "Fin de semana",
+      "tema": "Estudio de la Atalaya",
+      "presencial": 119,
+      "zoom": 55,
+      "total": 174,
+      "notas": "",
+      "_ts": 1795906130254
+    },
+    {
       "id": "r1795656315137",
       "fecha": "2026-11-25",
       "tipo": "Entre semana",
@@ -56474,7 +56485,7 @@
       }
     }
   ],
-  "_lastModified": 1795656316822,
+  "_lastModified": 1795906131721,
   "vym": {
     "semanas": {},
     "historial": [
@@ -60020,6 +60031,14 @@
   ],
   "auditoria": [
     {
+      "ts": 1795906110330,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Login",
+      "detalle": "Ingresó al sistema desde móvil",
+      "pubId": null
+    },
+    {
       "ts": 1795656288131,
       "user": "Administrador",
       "rol": "admin",
@@ -61610,14 +61629,6 @@
       "accion": "Login",
       "detalle": "Ingresó al sistema desde móvil",
       "pubId": null
-    },
-    {
-      "ts": 1792459109681,
-      "user": "Administrador",
-      "rol": "admin",
-      "accion": "Horas editadas",
-      "detalle": "Alba, Nicolas · Sep 2026: cursos=1",
-      "pubId": "mmm9qi4jq3yf"
     }
   ],
   "formHistorial": [
