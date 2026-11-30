@@ -4752,7 +4752,7 @@ function renderS21() {
       <button class="anio-nav-btn" onclick="cambiarAnio(1)">▶</button>
       <div class="s21-actions">
         <button class="s21-act-btn" onclick="exportarTxt()">↓ Exportar TXT</button>
-        <button class="s21-act-btn" onclick="imprimirS21()">⬇ PDF Individual</button>
+        <button class="s21-act-btn" onclick="abrirModalS21Anios()">⬇ PDF Individual</button>
         <button class="s21-act-btn" onclick="abrirModalUlt12()">⬇ Últimos 12 Meses</button>
         <button class="s21-act-btn" onclick="descargarS21Grupo()">⬇ PDF por Grupo</button>
       </div>
@@ -8999,6 +8999,69 @@ function imprimirS21() {
   if(!pub) { toast('Selecciona un publicador primero'); return; }
   generarPDFS21(pub, anioVer);
   toast('&#10003; Ventana de impresion abierta');
+}
+
+// ── PDF individual con selección de años de servicio (actual y pasados) ──
+function _s21AniosDisponibles(pub) {
+  const set = new Set([anioHoy(), anioVer]);
+  Object.keys(pub.registros||{}).forEach(k => { const n = parseInt(k); if(!isNaN(n) && n > 1990 && n < 2100) set.add(n); });
+  return [...set].sort((a,b) => b - a);
+}
+function _s21MesesConDatos(pub, anio) {
+  const reg = (pub.registros||{})[anio] || (pub.registros||{})[String(anio)] || {};
+  return MESES_C.filter(m => { const r = reg[m]; return r && (r.particip || r.paux || r.horas || r.cursos || (r.notas||'').trim()); }).length;
+}
+function abrirModalS21Anios() {
+  const pub = getPub(selId);
+  if(!pub) { toast('Selecciona un publicador primero'); return; }
+  const hoy = anioHoy();
+  const lista = _s21AniosDisponibles(pub).map(a => {
+    const n = _s21MesesConDatos(pub, a);
+    const etq = a === hoy ? ' <span style="color:var(--accent);font-weight:700">(actual)</span>' : '';
+    const det = n ? `${n} mes${n>1?'es':''} con datos` : 'sin datos';
+    return `<label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r)">
+      <input type="checkbox" class="s21AnioChk" value="${a}" ${a===anioVer?'checked':''} style="accent-color:var(--accent);width:16px;height:16px">
+      <div style="flex:1"><span style="font-weight:700;color:var(--ink)">${a}–${a+1}</span>${etq}</div>
+      <span style="font-size:11px;color:${n?'var(--ink-3)':'#b45309'}">${det}</span>
+    </label>`;
+  }).join('');
+  document.getElementById('s21AniosNombre').textContent = `${pub.apellido||''}, ${pub.nombre||''}`;
+  document.getElementById('s21AniosLista').innerHTML = lista;
+  document.getElementById('modalS21Anios').style.display = 'flex';
+}
+function s21AniosTodos(v) { document.querySelectorAll('.s21AnioChk').forEach(c => c.checked = v); }
+function confirmarS21Anios() {
+  const pub = getPub(selId);
+  if(!pub) return;
+  const anios = [...document.querySelectorAll('.s21AnioChk:checked')].map(c => parseInt(c.value)).sort((a,b) => a - b);
+  if(!anios.length) { toast('Elige al menos un año de servicio'); return; }
+  // Abrir la ventana primero para que el navegador no la bloquee
+  const w = window.open('', '_blank', 'width=850,height=1000');
+  if(!w) { toast('&#9888; Activa las ventanas emergentes para generar el PDF'); return; }
+  document.getElementById('modalS21Anios').style.display = 'none';
+  let html;
+  if(anios.length === 1) {
+    html = s21HtmlOficial(pub, anios[0]);
+  } else {
+    const base = s21HtmlOficial(pub, anios[0]);
+    const cab = base.slice(0, base.search(/<body[^>]*>/i)).replace(/<title>[\s\S]*?<\/title>/i,
+      `<title>S-21 &mdash; ${escHtml(pub.apellido)}, ${escHtml(pub.nombre)} &mdash; ${anios[0]}&ndash;${anios[anios.length-1]+1}</title>`);
+    const paginas = anios.map((a, i) => {
+      const h = s21HtmlOficial(pub, a);
+      const m = h.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+      const limpio = (m ? m[1] : h)
+        .replace(/<div class="btn-wrap">[\s\S]*?<\/div>/, '')
+        .replace(/<script>[\s\S]*?<\/script>/i, '');
+      return `<div style="${i < anios.length-1 ? 'page-break-after:always' : ''}">${limpio}</div>`;
+    }).join('\n');
+    html = cab + `<body>
+<div class="btn-wrap"><button class="btn-imp" onclick="window.print()">&#128438; Imprimir / Guardar como PDF (${anios.length} años)</button></div>
+${paginas}
+<script>window.addEventListener('load',function(){setTimeout(function(){window.print();},500);});<\/script>
+</body></html>`;
+  }
+  w.document.write(html); w.document.close();
+  toast(`&#10003; PDF listo: ${anios.map(a => a+'–'+(a+1)).join(', ')}`);
 }
 
 function abrirModalUlt12() {
@@ -14045,6 +14108,30 @@ document.addEventListener('change', e => {
     <div id="linksGruposBody" style="flex:1;overflow-y:auto;padding:16px;display:block;min-height:0;background:var(--surface);border-radius:0 0 var(--r-xl) var(--r-xl)"></div>
     <div class="modal-ft" style="flex-shrink:0;border-radius:0 0 var(--r-xl) var(--r-xl)">
       <button class="btn-cancel" onclick="document.getElementById('modalLinksGrupos').style.display='none'">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="modalS21Anios" style="display:none">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-hd">
+      <span class="modal-hd-title">⬇ Descargar S-21 — Años de servicio</span>
+      <button class="modal-x" onclick="document.getElementById('modalS21Anios').style.display='none'">×</button>
+    </div>
+    <div class="modal-body" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:13px;color:var(--ink-2)">Publicador: <strong id="s21AniosNombre"></strong></div>
+      <div style="display:flex;gap:14px;font-size:12px">
+        <a href="#" onclick="s21AniosTodos(true);return false" style="color:var(--accent)">Marcar todos</a>
+        <a href="#" onclick="s21AniosTodos(false);return false" style="color:var(--accent)">Quitar todos</a>
+      </div>
+      <div id="s21AniosLista" style="display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto"></div>
+      <div style="background:var(--accent-lt);border:1px solid #bfdbfe;border-radius:var(--r);padding:10px 14px;font-size:11px;color:var(--accent)">
+        Cada año marcado sale en <strong>una página</strong> del mismo PDF, del más antiguo al más reciente.
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-cancel" onclick="document.getElementById('modalS21Anios').style.display='none'">Cancelar</button>
+      <button class="btn-save" onclick="confirmarS21Anios()">⬇ Descargar PDF</button>
     </div>
   </div>
 </div>
