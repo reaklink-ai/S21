@@ -29233,7 +29233,7 @@
       "precursorReg": true,
       "precursorEsp": false,
       "misionero": false,
-      "otrasOvejas": false,
+      "otrasOvejas": true,
       "ungido": false,
       "emergencia": {
         "nombre": "Rene Orozco",
@@ -29241,7 +29241,8 @@
         "tel": "3112628222",
         "tel2": "",
         "direccion": "",
-        "notasMed": ""
+        "notasMed": "",
+        "_ts": 1796058855604
       },
       "registros": {
         "2024": {
@@ -29481,7 +29482,9 @@
           "horas": 299,
           "cursos": 6
         }
-      }
+      },
+      "precAuxContinuo": false,
+      "_tsPersonal": 1796058855604
     },
     {
       "id": "mmm9qi4r3xys",
@@ -56485,7 +56488,7 @@
       }
     }
   ],
-  "_lastModified": 1795906131721,
+  "_lastModified": 1796058858578,
   "vym": {
     "semanas": {},
     "historial": [
@@ -60031,6 +60034,22 @@
   ],
   "auditoria": [
     {
+      "ts": 1796058855605,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Publicador editado",
+      "detalle": "Parra, Flor Alba · datos generales",
+      "pubId": "mmm9qi4qzusx"
+    },
+    {
+      "ts": 1796058824517,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Login",
+      "detalle": "Ingresó al sistema desde escritorio",
+      "pubId": null
+    },
+    {
       "ts": 1795906110330,
       "user": "Administrador",
       "rol": "admin",
@@ -61503,6 +61522,22 @@
       "pubId": null
     },
     {
+      "ts": 1793403905500,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Login",
+      "detalle": "Ingresó al sistema desde escritorio",
+      "pubId": null
+    },
+    {
+      "ts": 1793403782912,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Login",
+      "detalle": "Ingresó al sistema desde escritorio",
+      "pubId": null
+    },
+    {
       "ts": 1792539956700,
       "user": "Administrador",
       "rol": "admin",
@@ -61597,38 +61632,6 @@
       "accion": "Horas editadas",
       "detalle": "Padilla, Anyela · Sep 2026: horas=",
       "pubId": "mmm9qi4qnxk5"
-    },
-    {
-      "ts": 1792459534886,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Horas editadas",
-      "detalle": "Gomez, Betsabe · Sep 2026: cursos=2",
-      "pubId": "mmm9qi4ndhnb"
-    },
-    {
-      "ts": 1792459534858,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Horas editadas",
-      "detalle": "Gomez, Betsabe · Sep 2026: cursos=2",
-      "pubId": "mmm9qi4ndhnb"
-    },
-    {
-      "ts": 1792459523401,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Login",
-      "detalle": "Ingresó al sistema desde escritorio",
-      "pubId": null
-    },
-    {
-      "ts": 1792459523093,
-      "user": "Jaime_P",
-      "rol": "anciano",
-      "accion": "Login",
-      "detalle": "Ingresó al sistema desde móvil",
-      "pubId": null
     }
   ],
   "formHistorial": [
