@@ -19158,7 +19158,7 @@
       "genero": "F",
       "anciano": false,
       "siervo": false,
-      "precursorReg": false,
+      "precursorReg": true,
       "precursorEsp": false,
       "misionero": false,
       "otrasOvejas": true,
@@ -19170,7 +19170,7 @@
         "tel2": "",
         "direccion": "",
         "notasMed": "",
-        "_ts": 1788530292610
+        "_ts": 1796436444413
       },
       "registros": {
         "2024": {
@@ -19407,7 +19407,7 @@
         }
       },
       "precAuxContinuo": false,
-      "_tsPersonal": 1788530292610
+      "_tsPersonal": 1796436444413
     },
     {
       "id": "mmm9qi4nxp0i",
@@ -56503,7 +56503,7 @@
       }
     }
   ],
-  "_lastModified": 1796436274556,
+  "_lastModified": 1796436448419,
   "vym": {
     "semanas": {},
     "historial": [
@@ -60049,6 +60049,14 @@
   ],
   "auditoria": [
     {
+      "ts": 1796436444414,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Publicador editado",
+      "detalle": "Isaza, Maria Del Rosario · Asignado como precursor regular",
+      "pubId": "mmm9qi4ntbx0"
+    },
+    {
       "ts": 1796436272764,
       "user": "Administrador",
       "rol": "admin",
@@ -61634,14 +61642,6 @@
     },
     {
       "ts": 1792459814629,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Horas editadas",
-      "detalle": "Sierra, Lizeth · Sep 2026: cursos=2",
-      "pubId": "mmm9qi4smd7i"
-    },
-    {
-      "ts": 1792459814607,
       "user": "Isaac_G",
       "rol": "auxiliar",
       "accion": "Horas editadas",
