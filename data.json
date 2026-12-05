@@ -35888,16 +35888,19 @@
       "genero": "F",
       "anciano": false,
       "siervo": false,
-      "precursorReg": false,
+      "precursorReg": true,
       "precursorEsp": false,
       "misionero": false,
-      "otrasOvejas": false,
+      "otrasOvejas": true,
       "ungido": false,
       "emergencia": {
-        "direccion": "Calle 15#7c-11",
         "nombre": "Miguel Ramos",
+        "relacion": "",
         "tel": "3104947409",
-        "relacion": "Hijo"
+        "tel2": "",
+        "direccion": "Calle 15#7c-11",
+        "notasMed": "",
+        "_ts": 1796436693529
       },
       "registros": {
         "2024": {
@@ -36139,7 +36142,9 @@
           "horas": 90,
           "cursos": 9
         }
-      }
+      },
+      "precAuxContinuo": false,
+      "_tsPersonal": 1796436693529
     },
     {
       "id": "mmm9qi4sgwb2",
@@ -56513,7 +56518,7 @@
       }
     }
   ],
-  "_lastModified": 1796436680721,
+  "_lastModified": 1796436694879,
   "vym": {
     "semanas": {},
     "historial": [
@@ -60059,6 +60064,14 @@
   ],
   "auditoria": [
     {
+      "ts": 1796436693530,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Publicador editado",
+      "detalle": "Rivera, Sandra · Asignado como precursor regular",
+      "pubId": "mmm9qi4spd20"
+    },
+    {
       "ts": 1796436550633,
       "user": "Administrador",
       "rol": "admin",
@@ -61649,14 +61662,6 @@
       "accion": "Horas editadas",
       "detalle": "Gomez, Carlos · Sep 2026: cursos=1",
       "pubId": "mmm9qi4nsgsv"
-    },
-    {
-      "ts": 1792459820910,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Horas editadas",
-      "detalle": "Sierra, Lizeth · Sep 2026: horas=36",
-      "pubId": "mmm9qi4smd7i"
     }
   ],
   "formHistorial": [
