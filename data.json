@@ -2731,12 +2731,20 @@
       "genero": "F",
       "anciano": false,
       "siervo": false,
-      "precursorReg": false,
+      "precursorReg": true,
       "precursorEsp": false,
       "misionero": false,
-      "otrasOvejas": false,
+      "otrasOvejas": true,
       "ungido": false,
-      "emergencia": {},
+      "emergencia": {
+        "nombre": "",
+        "relacion": "",
+        "tel": "",
+        "tel2": "",
+        "direccion": "",
+        "notasMed": "",
+        "_ts": 1796436536752
+      },
       "registros": {
         "2024": {
           "Jun": {
@@ -2928,7 +2936,9 @@
           "horas": 29,
           "cursos": 0
         }
-      }
+      },
+      "precAuxContinuo": false,
+      "_tsPersonal": 1796436536752
     },
     {
       "id": "mmm9qi4k5qc0",
@@ -56503,7 +56513,7 @@
       }
     }
   ],
-  "_lastModified": 1796436460703,
+  "_lastModified": 1796436538215,
   "vym": {
     "semanas": {},
     "historial": [
@@ -60049,6 +60059,14 @@
   ],
   "auditoria": [
     {
+      "ts": 1796436536753,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Publicador editado",
+      "detalle": "Aular, Daritza · Asignado como precursor regular",
+      "pubId": "mmm9qi4jl0fy"
+    },
+    {
       "ts": 1796436444414,
       "user": "Administrador",
       "rol": "admin",
@@ -61638,14 +61656,6 @@
       "rol": "auxiliar",
       "accion": "Horas editadas",
       "detalle": "Sierra, Lizeth · Sep 2026: horas=36",
-      "pubId": "mmm9qi4smd7i"
-    },
-    {
-      "ts": 1792459814629,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Horas editadas",
-      "detalle": "Sierra, Lizeth · Sep 2026: cursos=2",
       "pubId": "mmm9qi4smd7i"
     }
   ],
