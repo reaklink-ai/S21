@@ -2951,10 +2951,10 @@
       "genero": "M",
       "anciano": true,
       "siervo": false,
-      "precursorReg": false,
+      "precursorReg": true,
       "precursorEsp": false,
       "misionero": false,
-      "otrasOvejas": false,
+      "otrasOvejas": true,
       "ungido": false,
       "emergencia": {
         "nombre": "",
@@ -2963,7 +2963,7 @@
         "tel2": "",
         "direccion": "",
         "notasMed": "",
-        "_ts": 1792379409612
+        "_ts": 1796436550632
       },
       "registros": {
         "2024": {
@@ -3164,7 +3164,7 @@
         }
       },
       "precAuxContinuo": false,
-      "_tsPersonal": 1792379409612
+      "_tsPersonal": 1796436550632
     },
     {
       "id": "mmm9qi4k2l0u",
@@ -56513,7 +56513,7 @@
       }
     }
   ],
-  "_lastModified": 1796436538215,
+  "_lastModified": 1796436551966,
   "vym": {
     "semanas": {},
     "historial": [
@@ -60059,6 +60059,14 @@
   ],
   "auditoria": [
     {
+      "ts": 1796436550633,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Publicador editado",
+      "detalle": "Aular, Jose · Asignado como precursor regular",
+      "pubId": "mmm9qi4k5qc0"
+    },
+    {
       "ts": 1796436536753,
       "user": "Administrador",
       "rol": "admin",
@@ -61644,14 +61652,6 @@
     },
     {
       "ts": 1792459820910,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Horas editadas",
-      "detalle": "Sierra, Lizeth · Sep 2026: horas=36",
-      "pubId": "mmm9qi4smd7i"
-    },
-    {
-      "ts": 1792459820889,
       "user": "Isaac_G",
       "rol": "auxiliar",
       "accion": "Horas editadas",
