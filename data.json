@@ -55732,6 +55732,17 @@
   ],
   "asistencia": [
     {
+      "id": "r1796505259089",
+      "fecha": "2026-12-05",
+      "tipo": "Fin de semana",
+      "tema": "Estudio de la Atalaya",
+      "presencial": 110,
+      "zoom": 63,
+      "total": 173,
+      "notas": "",
+      "_ts": 1796505259089
+    },
+    {
       "id": "r1796260666292",
       "fecha": "2026-12-02",
       "tipo": "Entre semana",
@@ -56518,7 +56529,7 @@
       }
     }
   ],
-  "_lastModified": 1796436694879,
+  "_lastModified": 1796505260596,
   "vym": {
     "semanas": {},
     "historial": [
@@ -60064,6 +60075,14 @@
   ],
   "auditoria": [
     {
+      "ts": 1796505236474,
+      "user": "Administrador",
+      "rol": "admin",
+      "accion": "Login",
+      "detalle": "Ingresó al sistema desde móvil",
+      "pubId": null
+    },
+    {
       "ts": 1796436693530,
       "user": "Administrador",
       "rol": "admin",
@@ -61649,14 +61668,6 @@
     },
     {
       "ts": 1792459835066,
-      "user": "Isaac_G",
-      "rol": "auxiliar",
-      "accion": "Horas editadas",
-      "detalle": "Gomez, Carlos · Sep 2026: cursos=1",
-      "pubId": "mmm9qi4nsgsv"
-    },
-    {
-      "ts": 1792459835042,
       "user": "Isaac_G",
       "rol": "auxiliar",
       "accion": "Horas editadas",
